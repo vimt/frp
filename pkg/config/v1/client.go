@@ -1,4 +1,4 @@
-// Copyright 2023 The frp Authors
+// Copyright 2023 The data Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@ import (
 
 	"github.com/samber/lo"
 
-	"github.com/fatedier/frp/pkg/util/util"
+	"dataservice/pkg/util/util"
 )
 
 type ClientConfig struct {
@@ -46,7 +46,7 @@ type ClientCommonConfig struct {
 	ServerPort int `json:"serverPort,omitempty"`
 	// STUN server to help penetrate NAT hole.
 	NatHoleSTUNServer string `json:"natHoleStunServer,omitempty"`
-	// DNSServer specifies a DNS server address for FRPC to use. If this value
+	// DNSServer specifies a DNS server address for DATAC to use. If this value
 	// is "", the default DNS will be used.
 	DNSServer string `json:"dnsServer,omitempty"`
 	// LoginFailExit controls whether or not the client should exit after a
@@ -96,7 +96,7 @@ type ClientTransportConfig struct {
 	Protocol string `json:"protocol,omitempty"`
 	// The maximum amount of time a dial to server will wait for a connect to complete.
 	DialServerTimeout int64 `json:"dialServerTimeout,omitempty"`
-	// DialServerKeepAlive specifies the interval between keep-alive probes for an active network connection between frpc and frps.
+	// DialServerKeepAlive specifies the interval between keep-alive probes for an active network connection between datac and datas.
 	// If negative, keep-alive probes are disabled.
 	DialServerKeepAlive int64 `json:"dialServerKeepalive,omitempty"`
 	// ConnectServerLocalIP specifies the address of the client bind when it connect to server.
@@ -157,7 +157,7 @@ type TLSClientConfig struct {
 	// client will load the supplied tls configuration.
 	// Since v0.50.0, the default value has been changed to true, and tls is enabled by default.
 	Enable *bool `json:"enable,omitempty"`
-	// If DisableCustomTLSFirstByte is set to false, frpc will establish a connection with frps using the
+	// If DisableCustomTLSFirstByte is set to false, datac will establish a connection with datas using the
 	// first custom byte when tls is enabled.
 	// Since v0.50.0, the default value has been changed to true, and the first custom byte is disabled by default.
 	DisableCustomTLSFirstByte *bool `json:"disableCustomTLSFirstByte,omitempty"`
@@ -172,7 +172,7 @@ func (c *TLSClientConfig) Complete() {
 
 type AuthClientConfig struct {
 	// Method specifies what authentication method to use to
-	// authenticate frpc with frps. If "token" is specified - token will be
+	// authenticate datac with datas. If "token" is specified - token will be
 	// read into login message. If "oidc" is specified - OIDC (Open ID Connect)
 	// token will be issued using OIDC settings. By default, this value is "token".
 	Method AuthMethod `json:"method,omitempty"`

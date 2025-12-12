@@ -15,7 +15,7 @@
 package plugin
 
 import (
-	"github.com/fatedier/frp/pkg/msg"
+	"dataservice/pkg/msg"
 )
 
 type Request struct {

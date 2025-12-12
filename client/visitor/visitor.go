@@ -19,20 +19,20 @@ import (
 	"net"
 	"sync"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/transport"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
-	"github.com/fatedier/frp/pkg/util/xlog"
+	v1 "dataservice/pkg/config/v1"
+	"dataservice/pkg/transport"
+	netpkg "dataservice/pkg/util/net"
+	"dataservice/pkg/util/xlog"
 )
 
 // Helper wraps some functions for visitor to use.
 type Helper interface {
-	// ConnectServer directly connects to the frp server.
+	// ConnectServer directly connects to the data server.
 	ConnectServer() (net.Conn, error)
 	// TransferConn transfers the connection to another visitor.
 	TransferConn(string, net.Conn) error
 	// MsgTransporter returns the message transporter that is used to send and receive messages
-	// to the frp server through the controller.
+	// to the data server through the controller.
 	MsgTransporter() transport.MessageTransporter
 	// RunID returns the run id of current controller.
 	RunID() string

@@ -1,9 +1,9 @@
 package client
 
 import (
+	v1 "dataservice/pkg/config/v1"
+	"dataservice/pkg/util/log"
 	"fmt"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/util/log"
 	"github.com/samber/lo"
 	"github.com/shirou/gopsutil/v4/net"
 	"time"

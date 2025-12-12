@@ -24,8 +24,8 @@ import (
 
 	libnet "github.com/fatedier/golib/net"
 
-	httppkg "github.com/fatedier/frp/pkg/util/http"
-	"github.com/fatedier/frp/pkg/util/vhost"
+	httppkg "dataservice/pkg/util/http"
+	"dataservice/pkg/util/vhost"
 )
 
 type HTTPConnectTCPMuxer struct {

@@ -1,4 +1,4 @@
-module github.com/fatedier/frp
+module dataservice
 
 go 1.22
 

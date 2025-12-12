@@ -1,4 +1,4 @@
-// Copyright 2023 The frp Authors
+// Copyright 2023 The data Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,9 +23,9 @@ import (
 
 	"github.com/samber/lo"
 
-	"github.com/fatedier/frp/pkg/config/types"
-	"github.com/fatedier/frp/pkg/msg"
-	"github.com/fatedier/frp/pkg/util/util"
+	"dataservice/pkg/config/types"
+	"dataservice/pkg/msg"
+	"dataservice/pkg/util/util"
 )
 
 type ProxyTransport struct {
@@ -207,10 +207,10 @@ type ProxyConfigurer interface {
 	Complete(namePrefix string)
 	GetBaseConfig() *ProxyBaseConfig
 	// MarshalToMsg marshals this config into a msg.NewProxy message. This
-	// function will be called on the frpc side.
+	// function will be called on the datac side.
 	MarshalToMsg(*msg.NewProxy)
 	// UnmarshalFromMsg unmarshal a msg.NewProxy message into this config.
-	// This function will be called on the frps side.
+	// This function will be called on the datas side.
 	UnmarshalFromMsg(*msg.NewProxy)
 }
 

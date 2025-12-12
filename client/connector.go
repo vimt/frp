@@ -1,4 +1,4 @@
-// Copyright 2023 The frp Authors
+// Copyright 2023 The data Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -29,10 +29,10 @@ import (
 	quic "github.com/quic-go/quic-go"
 	"github.com/samber/lo"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/transport"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
-	"github.com/fatedier/frp/pkg/util/xlog"
+	v1 "dataservice/pkg/config/v1"
+	"dataservice/pkg/transport"
+	netpkg "dataservice/pkg/util/net"
+	"dataservice/pkg/util/xlog"
 )
 
 // Connector is an interface for establishing connections to the server.
@@ -42,7 +42,7 @@ type Connector interface {
 	Close() error
 }
 
-// defaultConnectorImpl is the default implementation of Connector for normal frpc.
+// defaultConnectorImpl is the default implementation of Connector for normal datac.
 type defaultConnectorImpl struct {
 	ctx context.Context
 	cfg *v1.ClientCommonConfig
@@ -87,7 +87,7 @@ func (c *defaultConnectorImpl) Open() error {
 			xl.Warnf("fail to build tls configuration, err: %v", err)
 			return err
 		}
-		tlsConfig.NextProtos = []string{"frp"}
+		tlsConfig.NextProtos = []string{"data"}
 
 		conn, err := quic.DialAddr(
 			c.ctx,

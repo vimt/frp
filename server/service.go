@@ -32,28 +32,28 @@ import (
 	quic "github.com/quic-go/quic-go"
 	"github.com/samber/lo"
 
-	"github.com/fatedier/frp/pkg/auth"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	modelmetrics "github.com/fatedier/frp/pkg/metrics"
-	"github.com/fatedier/frp/pkg/msg"
-	"github.com/fatedier/frp/pkg/nathole"
-	plugin "github.com/fatedier/frp/pkg/plugin/server"
-	"github.com/fatedier/frp/pkg/ssh"
-	"github.com/fatedier/frp/pkg/transport"
-	httppkg "github.com/fatedier/frp/pkg/util/http"
-	"github.com/fatedier/frp/pkg/util/log"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
-	"github.com/fatedier/frp/pkg/util/tcpmux"
-	"github.com/fatedier/frp/pkg/util/util"
-	"github.com/fatedier/frp/pkg/util/version"
-	"github.com/fatedier/frp/pkg/util/vhost"
-	"github.com/fatedier/frp/pkg/util/xlog"
-	"github.com/fatedier/frp/server/controller"
-	"github.com/fatedier/frp/server/group"
-	"github.com/fatedier/frp/server/metrics"
-	"github.com/fatedier/frp/server/ports"
-	"github.com/fatedier/frp/server/proxy"
-	"github.com/fatedier/frp/server/visitor"
+	"dataservice/pkg/auth"
+	v1 "dataservice/pkg/config/v1"
+	modelmetrics "dataservice/pkg/metrics"
+	"dataservice/pkg/msg"
+	"dataservice/pkg/nathole"
+	plugin "dataservice/pkg/plugin/server"
+	"dataservice/pkg/ssh"
+	"dataservice/pkg/transport"
+	httppkg "dataservice/pkg/util/http"
+	"dataservice/pkg/util/log"
+	netpkg "dataservice/pkg/util/net"
+	"dataservice/pkg/util/tcpmux"
+	"dataservice/pkg/util/util"
+	"dataservice/pkg/util/version"
+	"dataservice/pkg/util/vhost"
+	"dataservice/pkg/util/xlog"
+	"dataservice/server/controller"
+	"dataservice/server/group"
+	"dataservice/server/metrics"
+	"dataservice/server/ports"
+	"dataservice/server/proxy"
+	"dataservice/server/visitor"
 )
 
 const (
@@ -62,7 +62,7 @@ const (
 )
 
 func init() {
-	crypto.DefaultSalt = "frp"
+	crypto.DefaultSalt = "data"
 	// Disable quic-go's receive buffer warning.
 	os.Setenv("QUIC_GO_DISABLE_RECEIVE_BUFFER_WARNING", "true")
 	// Disable quic-go's ECN support by default. It may cause issues on certain operating systems.
@@ -88,7 +88,7 @@ type Service struct {
 	// Accept connections using websocket
 	websocketListener net.Listener
 
-	// Accept frp tls connections
+	// Accept data tls connections
 	tlsListener net.Listener
 
 	// Accept pipe connections from ssh tunnel gateway
@@ -234,7 +234,7 @@ func NewService(cfg *v1.ServerConfig) (*Service, error) {
 	ln = svr.muxer.DefaultListener()
 
 	svr.listener = ln
-	log.Infof("frps tcp listen on %s", address)
+	log.Infof("datas tcp listen on %s", address)
 
 	// Listen for accepting connections from client using kcp protocol.
 	if cfg.KCPBindPort > 0 {
@@ -243,13 +243,13 @@ func NewService(cfg *v1.ServerConfig) (*Service, error) {
 		if err != nil {
 			return nil, fmt.Errorf("listen on kcp udp address %s error: %v", address, err)
 		}
-		log.Infof("frps kcp listen on udp %s", address)
+		log.Infof("datas kcp listen on udp %s", address)
 	}
 
 	if cfg.QUICBindPort > 0 {
 		address := net.JoinHostPort(cfg.BindAddr, strconv.Itoa(cfg.QUICBindPort))
 		quicTLSCfg := tlsConfig.Clone()
-		quicTLSCfg.NextProtos = []string{"frp"}
+		quicTLSCfg.NextProtos = []string{"data"}
 		svr.quicListener, err = quic.ListenAddr(address, quicTLSCfg, &quic.Config{
 			MaxIdleTimeout:     time.Duration(cfg.Transport.QUIC.MaxIdleTimeout) * time.Second,
 			MaxIncomingStreams: int64(cfg.Transport.QUIC.MaxIncomingStreams),
@@ -258,7 +258,7 @@ func NewService(cfg *v1.ServerConfig) (*Service, error) {
 		if err != nil {
 			return nil, fmt.Errorf("listen on quic udp address %s error: %v", address, err)
 		}
-		log.Infof("frps quic listen on %s", address)
+		log.Infof("datas quic listen on %s", address)
 	}
 
 	if cfg.SSHTunnelGateway.BindPort > 0 {
@@ -267,11 +267,11 @@ func NewService(cfg *v1.ServerConfig) (*Service, error) {
 			return nil, fmt.Errorf("create ssh gateway error: %v", err)
 		}
 		svr.sshTunnelGateway = sshGateway
-		log.Infof("frps sshTunnelGateway listen on port %d", cfg.SSHTunnelGateway.BindPort)
+		log.Infof("datas sshTunnelGateway listen on port %d", cfg.SSHTunnelGateway.BindPort)
 	}
 
 	// Listen for accepting connections from client using websocket protocol.
-	websocketPrefix := []byte("GET " + netpkg.FrpWebsocketPath)
+	websocketPrefix := []byte("GET " + netpkg.DataWebsocketPath)
 	websocketLn := svr.muxer.Listen(0, uint32(len(websocketPrefix)), func(data []byte) bool {
 		return bytes.Equal(data, websocketPrefix)
 	})
@@ -325,10 +325,10 @@ func NewService(cfg *v1.ServerConfig) (*Service, error) {
 		}
 	}
 
-	// frp tls listener
+	// data tls listener
 	svr.tlsListener = svr.muxer.Listen(2, 1, func(data []byte) bool {
 		// tls first byte can be 0x16 only when vhost https port is not same with bind port
-		return int(data[0]) == netpkg.FRPTLSHeadByte || int(data[0]) == 0x16
+		return int(data[0]) == netpkg.DATATLSHeadByte || int(data[0]) == 0x16
 	})
 
 	// Create nat hole controller.
@@ -506,16 +506,16 @@ func (svr *Service) HandleListener(l net.Listener, internal bool) {
 		}
 
 		// Start a new goroutine to handle connection.
-		go func(ctx context.Context, frpConn net.Conn) {
+		go func(ctx context.Context, dataConn net.Conn) {
 			if lo.FromPtr(svr.cfg.Transport.TCPMux) && !internal {
 				fmuxCfg := fmux.DefaultConfig()
 				fmuxCfg.KeepAliveInterval = time.Duration(svr.cfg.Transport.TCPMuxKeepaliveInterval) * time.Second
 				fmuxCfg.LogOutput = io.Discard
 				fmuxCfg.MaxStreamWindowSize = 6 * 1024 * 1024
-				session, err := fmux.Server(frpConn, fmuxCfg)
+				session, err := fmux.Server(dataConn, fmuxCfg)
 				if err != nil {
 					log.Warnf("Failed to create mux connection: %v", err)
-					frpConn.Close()
+					dataConn.Close()
 					return
 				}
 
@@ -529,7 +529,7 @@ func (svr *Service) HandleListener(l net.Listener, internal bool) {
 					go svr.handleConnection(ctx, stream, internal)
 				}
 			} else {
-				svr.handleConnection(ctx, frpConn, internal)
+				svr.handleConnection(ctx, dataConn, internal)
 			}
 		}(ctx, c)
 	}
@@ -544,15 +544,15 @@ func (svr *Service) HandleQUICListener(l *quic.Listener) {
 			return
 		}
 		// Start a new goroutine to handle connection.
-		go func(ctx context.Context, frpConn quic.Connection) {
+		go func(ctx context.Context, dataConn quic.Connection) {
 			for {
-				stream, err := frpConn.AcceptStream(context.Background())
+				stream, err := dataConn.AcceptStream(context.Background())
 				if err != nil {
 					log.Debugf("Accept new quic mux stream error: %v", err)
-					_ = frpConn.CloseWithError(0, "")
+					_ = dataConn.CloseWithError(0, "")
 					return
 				}
-				go svr.handleConnection(ctx, netpkg.QuicStreamToNetConn(stream, frpConn), false)
+				go svr.handleConnection(ctx, netpkg.QuicStreamToNetConn(stream, dataConn), false)
 			}
 		}(context.Background(), c)
 	}

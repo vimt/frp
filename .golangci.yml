@@ -81,7 +81,7 @@ linters-settings:
     sections:
     - standard
     - default
-    - prefix(github.com/fatedier/frp/)
+    - prefix(dataservice/)
   gosec:
     severity: "low"
     confidence: "low"

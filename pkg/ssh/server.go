@@ -1,4 +1,4 @@
-// Copyright 2023 The frp Authors
+// Copyright 2023 The data Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -30,15 +30,15 @@ import (
 	flag "github.com/spf13/pflag"
 	"golang.org/x/crypto/ssh"
 
-	"github.com/fatedier/frp/client/proxy"
-	"github.com/fatedier/frp/pkg/config"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/msg"
-	"github.com/fatedier/frp/pkg/util/log"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
-	"github.com/fatedier/frp/pkg/util/util"
-	"github.com/fatedier/frp/pkg/util/xlog"
-	"github.com/fatedier/frp/pkg/virtual"
+	"dataservice/client/proxy"
+	"dataservice/pkg/config"
+	v1 "dataservice/pkg/config/v1"
+	"dataservice/pkg/msg"
+	"dataservice/pkg/util/log"
+	netpkg "dataservice/pkg/util/net"
+	"dataservice/pkg/util/util"
+	"dataservice/pkg/util/xlog"
+	"dataservice/pkg/virtual"
 )
 
 const (

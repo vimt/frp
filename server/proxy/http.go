@@ -22,12 +22,12 @@ import (
 
 	libio "github.com/fatedier/golib/io"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/util/limit"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
-	"github.com/fatedier/frp/pkg/util/util"
-	"github.com/fatedier/frp/pkg/util/vhost"
-	"github.com/fatedier/frp/server/metrics"
+	v1 "dataservice/pkg/config/v1"
+	"dataservice/pkg/util/limit"
+	netpkg "dataservice/pkg/util/net"
+	"dataservice/pkg/util/util"
+	"dataservice/pkg/util/vhost"
+	"dataservice/server/metrics"
 )
 
 func init() {

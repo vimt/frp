@@ -26,7 +26,7 @@ import (
 	"reflect"
 	"strings"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
+	v1 "dataservice/pkg/config/v1"
 )
 
 type httpPlugin struct {
@@ -99,7 +99,7 @@ func (p *httpPlugin) do(ctx context.Context, r *Request, res *Response) error {
 		return err
 	}
 	req = req.WithContext(ctx)
-	req.Header.Set("X-Frp-Reqid", GetReqidFromContext(ctx))
+	req.Header.Set("X-Data-Reqid", GetReqidFromContext(ctx))
 	req.Header.Set("Content-Type", "application/json")
 	resp, err := p.client.Do(req)
 	if err != nil {

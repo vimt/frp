@@ -22,9 +22,9 @@ import (
 
 	gerr "github.com/fatedier/golib/errors"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/util/tcpmux"
-	"github.com/fatedier/frp/pkg/util/vhost"
+	v1 "dataservice/pkg/config/v1"
+	"dataservice/pkg/util/tcpmux"
+	"dataservice/pkg/util/vhost"
 )
 
 // TCPMuxGroupCtl manage all TCPMuxGroups

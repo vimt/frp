@@ -27,20 +27,20 @@ import (
 	"github.com/fatedier/golib/crypto"
 	"github.com/samber/lo"
 
-	"github.com/fatedier/frp/client/proxy"
-	"github.com/fatedier/frp/pkg/auth"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/msg"
-	httppkg "github.com/fatedier/frp/pkg/util/http"
-	"github.com/fatedier/frp/pkg/util/log"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
-	"github.com/fatedier/frp/pkg/util/version"
-	"github.com/fatedier/frp/pkg/util/wait"
-	"github.com/fatedier/frp/pkg/util/xlog"
+	"dataservice/client/proxy"
+	"dataservice/pkg/auth"
+	v1 "dataservice/pkg/config/v1"
+	"dataservice/pkg/msg"
+	httppkg "dataservice/pkg/util/http"
+	"dataservice/pkg/util/log"
+	netpkg "dataservice/pkg/util/net"
+	"dataservice/pkg/util/version"
+	"dataservice/pkg/util/wait"
+	"dataservice/pkg/util/xlog"
 )
 
 func init() {
-	crypto.DefaultSalt = "frp"
+	crypto.DefaultSalt = "data"
 	// Disable quic-go's receive buffer warning.
 	os.Setenv("QUIC_GO_DISABLE_RECEIVE_BUFFER_WARNING", "true")
 	// Disable quic-go's ECN support by default. It may cause issues on certain operating systems.
@@ -75,14 +75,14 @@ type ServiceOptions struct {
 	// The Connector shields the underlying connection details, whether it is through TCP or QUIC connection,
 	// and regardless of whether multiplexing is used.
 	//
-	// If it is not set, the default frpc connector will be used.
-	// By using a custom Connector, it can be used to implement a VirtualClient, which connects to frps
+	// If it is not set, the default datac connector will be used.
+	// By using a custom Connector, it can be used to implement a VirtualClient, which connects to datas
 	// through a pipe instead of a real physical connection.
 	ConnectorCreator func(context.Context, *v1.ClientCommonConfig) Connector
 
 	// HandleWorkConnCb is a callback function that is called when a new work connection is created.
 	//
-	// If it is not set, the default frpc implementation will be used.
+	// If it is not set, the default datac implementation will be used.
 	HandleWorkConnCb func(*v1.ProxyBaseConfig, net.Conn, *msg.StartWorkConn) bool
 }
 
@@ -96,12 +96,12 @@ func setServiceOptionsDefault(options *ServiceOptions) {
 	}
 }
 
-// Service is the client service that connects to frps and provides proxy services.
+// Service is the client service that connects to datas and provides proxy services.
 type Service struct {
 	ctlMu sync.RWMutex
 	// manager control connection with server
 	ctl *Control
-	// Uniq id got from frps, it will be attached to loginMsg.
+	// Uniq id got from datas, it will be attached to loginMsg.
 	runID string
 
 	// Sets authentication based on selected method
@@ -183,7 +183,7 @@ func (svr *Service) Run(ctx context.Context) error {
 		}()
 	}
 
-	// first login to frps
+	// first login to datas
 	svr.loopLoginUntilSuccess(10*time.Second, lo.FromPtr(svr.common.LoginFailExit))
 	if svr.ctl == nil {
 		cancelCause := cancelErr{}
@@ -229,7 +229,7 @@ func (svr *Service) keepControllerWorking() {
 	), true, svr.ctx.Done())
 }
 
-// login creates a connection to frps and registers it self as a client
+// login creates a connection to datas and registers it self as a client
 // conn: control connection
 // session: if it's not nil, using tcp mux
 func (svr *Service) login() (conn net.Conn, connector Connector, err error) {

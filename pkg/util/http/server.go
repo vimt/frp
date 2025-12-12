@@ -1,4 +1,4 @@
-// Copyright 2023 The frp Authors
+// Copyright 2023 The data Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -24,9 +24,8 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/fatedier/frp/assets"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
+	v1 "dataservice/pkg/config/v1"
+	netpkg "dataservice/pkg/util/net"
 )
 
 var (
@@ -46,8 +45,6 @@ type Server struct {
 }
 
 func NewServer(cfg v1.WebServerConfig) (*Server, error) {
-	assets.Load(cfg.AssetsDir)
-
 	addr := net.JoinHostPort(cfg.Addr, strconv.Itoa(cfg.Port))
 	if addr == ":" {
 		addr = ":http"
@@ -105,14 +102,12 @@ func (s *Server) Close() error {
 
 type RouterRegisterHelper struct {
 	Router         *mux.Router
-	AssetsFS       http.FileSystem
 	AuthMiddleware mux.MiddlewareFunc
 }
 
 func (s *Server) RouteRegister(register func(helper *RouterRegisterHelper)) {
 	register(&RouterRegisterHelper{
 		Router:         s.router,
-		AssetsFS:       assets.FileSystem,
 		AuthMiddleware: s.authMiddleware,
 	})
 }

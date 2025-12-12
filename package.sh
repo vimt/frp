@@ -8,8 +8,8 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 
-frp_version=`./bin/frps --version`
-echo "build version: $frp_version"
+data_version=`./bin/datas --version`
+echo "build version: $data_version"
 
 # cross_compiles
 make -f ./Makefile.cross-compiles
@@ -30,43 +30,43 @@ for os in $os_all; do
             if [ "x${extra}" != x"_" ]; then
                 suffix="${os}_${arch}_${extra}"
             fi
-            frp_dir_name="frp_${frp_version}_${suffix}"
-            frp_path="./packages/frp_${frp_version}_${suffix}"
+            data_dir_name="data_${data_version}_${suffix}"
+            data_path="./packages/data_${data_version}_${suffix}"
 
             if [ "x${os}" = x"windows" ]; then
-                if [ ! -f "./frpc_${os}_${arch}.exe" ]; then
+                if [ ! -f "./datac_${os}_${arch}.exe" ]; then
                     continue
                 fi
-                if [ ! -f "./frps_${os}_${arch}.exe" ]; then
+                if [ ! -f "./datas_${os}_${arch}.exe" ]; then
                     continue
                 fi
-                mkdir ${frp_path}
-                mv ./frpc_${os}_${arch}.exe ${frp_path}/frpc.exe
-                mv ./frps_${os}_${arch}.exe ${frp_path}/frps.exe
+                mkdir ${data_path}
+                mv ./datac_${os}_${arch}.exe ${data_path}/datac.exe
+                mv ./datas_${os}_${arch}.exe ${data_path}/datas.exe
             else
-                if [ ! -f "./frpc_${suffix}" ]; then
+                if [ ! -f "./datac_${suffix}" ]; then
                     continue
                 fi
-                if [ ! -f "./frps_${suffix}" ]; then
+                if [ ! -f "./datas_${suffix}" ]; then
                     continue
                 fi
-                mkdir ${frp_path}
-                mv ./frpc_${suffix} ${frp_path}/frpc
-                mv ./frps_${suffix} ${frp_path}/frps
+                mkdir ${data_path}
+                mv ./datac_${suffix} ${data_path}/datac
+                mv ./datas_${suffix} ${data_path}/datas
             fi  
-            cp ../LICENSE ${frp_path}
-            cp -f ../conf/frpc.toml ${frp_path}
-            cp -f ../conf/frps.toml ${frp_path}
+            cp ../LICENSE ${data_path}
+            cp -f ../conf/datac.toml ${data_path}
+            cp -f ../conf/datas.toml ${data_path}
 
             # packages
             cd ./packages
             if [ "x${os}" = x"windows" ]; then
-                zip -rq ${frp_dir_name}.zip ${frp_dir_name}
+                zip -rq ${data_dir_name}.zip ${data_dir_name}
             else
-                tar -zcf ${frp_dir_name}.tar.gz ${frp_dir_name}
+                tar -zcf ${data_dir_name}.tar.gz ${data_dir_name}
             fi  
             cd ..
-            rm -rf ${frp_path}
+            rm -rf ${data_path}
         done
     done
 done

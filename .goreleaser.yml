@@ -10,7 +10,7 @@ release:
   # Note: it can only be one: either github, gitlab or gitea
   github:
     owner: fatedier
-    name: frp
+    name: data
 
   draft: false
 

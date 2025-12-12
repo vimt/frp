@@ -4,17 +4,17 @@ LDFLAGS := -s -w
 
 all: env fmt build
 
-build: frps frpc
+build: datas datac
 
 env:
 	@go version
 
 # compile assets into binary file
 file:
-	rm -rf ./assets/frps/static/*
-	rm -rf ./assets/frpc/static/*
-	cp -rf ./web/frps/dist/* ./assets/frps/static
-	cp -rf ./web/frpc/dist/* ./assets/frpc/static
+	rm -rf ./assets/datas/static/*
+	rm -rf ./assets/datac/static/*
+	cp -rf ./web/datas/dist/* ./assets/datas/static
+	cp -rf ./web/datac/dist/* ./assets/datac/static
 
 fmt:
 	go fmt ./...
@@ -23,16 +23,19 @@ fmt-more:
 	gofumpt -l -w .
 
 gci:
-	gci write -s standard -s default -s "prefix(github.com/fatedier/frp/)" ./
+	gci write -s standard -s default -s "prefix(dataservice/)" ./
 
 vet:
 	go vet ./...
 
-frps:
-	env CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -tags frps -o bin/frps ./cmd/frps
+datas:
+	env CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -tags datas -o bin/datas ./cmd/datas
 
-frpc:
-	env CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -tags frpc -o bin/frpc ./cmd/frpc
+datac:
+	env CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -tags datac -o bin/datac ./cmd/datac
+
+dataservice:
+	env CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -tags datac -o bin/dataservice ./cmd/dataservice
 
 test: gotest
 
@@ -49,23 +52,23 @@ e2e:
 e2e-trace:
 	DEBUG=true LOG_LEVEL=trace ./hack/run-e2e.sh
 
-e2e-compatibility-last-frpc:
+e2e-compatibility-last-datac:
 	if [ ! -d "./lastversion" ]; then \
 		TARGET_DIRNAME=lastversion ./hack/download.sh; \
 	fi
-	FRPC_PATH="`pwd`/lastversion/frpc" ./hack/run-e2e.sh
+	DATAC_PATH="`pwd`/lastversion/datac" ./hack/run-e2e.sh
 	rm -r ./lastversion
 
-e2e-compatibility-last-frps:
+e2e-compatibility-last-datas:
 	if [ ! -d "./lastversion" ]; then \
 		TARGET_DIRNAME=lastversion ./hack/download.sh; \
 	fi
-	FRPS_PATH="`pwd`/lastversion/frps" ./hack/run-e2e.sh
+	DATAS_PATH="`pwd`/lastversion/datas" ./hack/run-e2e.sh
 	rm -r ./lastversion
 
 alltest: vet gotest e2e
 	
 clean:
-	rm -f ./bin/frpc
-	rm -f ./bin/frps
+	rm -f ./bin/datac
+	rm -f ./bin/datas
 	rm -rf ./lastversion

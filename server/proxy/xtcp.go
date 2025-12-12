@@ -20,8 +20,8 @@ import (
 
 	"github.com/fatedier/golib/errors"
 
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	"github.com/fatedier/frp/pkg/msg"
+	v1 "dataservice/pkg/config/v1"
+	"dataservice/pkg/msg"
 )
 
 func init() {
@@ -50,7 +50,7 @@ func (pxy *XTCPProxy) Run() (remoteAddr string, err error) {
 	xl := pxy.xl
 
 	if pxy.rc.NatHoleController == nil {
-		err = fmt.Errorf("xtcp is not supported in frps")
+		err = fmt.Errorf("xtcp is not supported in datas")
 		return
 	}
 	allowUsers := pxy.cfg.AllowUsers

@@ -25,21 +25,21 @@ import (
 
 	"github.com/samber/lo"
 
-	"github.com/fatedier/frp/pkg/auth"
-	"github.com/fatedier/frp/pkg/config"
-	v1 "github.com/fatedier/frp/pkg/config/v1"
-	pkgerr "github.com/fatedier/frp/pkg/errors"
-	"github.com/fatedier/frp/pkg/msg"
-	plugin "github.com/fatedier/frp/pkg/plugin/server"
-	"github.com/fatedier/frp/pkg/transport"
-	netpkg "github.com/fatedier/frp/pkg/util/net"
-	"github.com/fatedier/frp/pkg/util/util"
-	"github.com/fatedier/frp/pkg/util/version"
-	"github.com/fatedier/frp/pkg/util/wait"
-	"github.com/fatedier/frp/pkg/util/xlog"
-	"github.com/fatedier/frp/server/controller"
-	"github.com/fatedier/frp/server/metrics"
-	"github.com/fatedier/frp/server/proxy"
+	"dataservice/pkg/auth"
+	"dataservice/pkg/config"
+	v1 "dataservice/pkg/config/v1"
+	pkgerr "dataservice/pkg/errors"
+	"dataservice/pkg/msg"
+	plugin "dataservice/pkg/plugin/server"
+	"dataservice/pkg/transport"
+	netpkg "dataservice/pkg/util/net"
+	"dataservice/pkg/util/util"
+	"dataservice/pkg/util/version"
+	"dataservice/pkg/util/wait"
+	"dataservice/pkg/util/xlog"
+	"dataservice/server/controller"
+	"dataservice/server/metrics"
+	"dataservice/server/proxy"
 )
 
 type ControlManager struct {
@@ -150,7 +150,7 @@ type Control struct {
 	doneCh chan struct{}
 }
 
-// TODO(fatedier): Referencing the implementation of frpc, encapsulate the input parameters as SessionContext.
+// TODO(fatedier): Referencing the implementation of datac, encapsulate the input parameters as SessionContext.
 func NewControl(
 	ctx context.Context,
 	rc *controller.ResourceController,
@@ -248,8 +248,8 @@ func (ctl *Control) RegisterWorkConn(conn net.Conn) error {
 	}
 }
 
-// When frps get one user connection, we get one work connection from the pool and return it.
-// If no workConn available in the pool, send message to frpc to get one or more
+// When datas get one user connection, we get one work connection from the pool and return it.
+// If no workConn available in the pool, send message to datac to get one or more
 // and wait until it is available.
 // return an error if wait timeout
 func (ctl *Control) GetWorkConn() (workConn net.Conn, err error) {
@@ -271,7 +271,7 @@ func (ctl *Control) GetWorkConn() (workConn net.Conn, err error) {
 		}
 		xl.Debugf("get work connection from pool")
 	default:
-		// no work connections available in the poll, send message to frpc to get more
+		// no work connections available in the poll, send message to datac to get more
 		if err := ctl.msgDispatcher.Send(&msg.ReqWorkConn{}); err != nil {
 			return nil, fmt.Errorf("control is already closed")
 		}

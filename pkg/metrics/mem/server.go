@@ -18,9 +18,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fatedier/frp/pkg/util/log"
-	"github.com/fatedier/frp/pkg/util/metric"
-	server "github.com/fatedier/frp/server/metrics"
+	"dataservice/pkg/util/log"
+	"dataservice/pkg/util/metric"
+	server "dataservice/server/metrics"
 )
 
 var (
