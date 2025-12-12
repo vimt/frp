@@ -24,8 +24,8 @@ import (
 	"sync"
 	"time"
 
-	libio "github.com/fatedier/golib/io"
-	fmux "github.com/hashicorp/yamux"
+	libio "dataservice/external/golib/io"
+	fmux "dataservice/external/yamux"
 	quic "github.com/quic-go/quic-go"
 	"golang.org/x/time/rate"
 

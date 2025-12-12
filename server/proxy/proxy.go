@@ -24,7 +24,7 @@ import (
 	"sync"
 	"time"
 
-	libio "github.com/fatedier/golib/io"
+	libio "dataservice/external/golib/io"
 	"golang.org/x/time/rate"
 
 	"dataservice/pkg/config/types"

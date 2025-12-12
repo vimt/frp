@@ -24,7 +24,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fatedier/golib/crypto"
+	"dataservice/external/golib/crypto"
 	"github.com/samber/lo"
 
 	"dataservice/client/proxy"

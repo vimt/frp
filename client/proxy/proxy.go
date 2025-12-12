@@ -24,8 +24,8 @@ import (
 	"sync"
 	"time"
 
-	libio "github.com/fatedier/golib/io"
-	libnet "github.com/fatedier/golib/net"
+	libio "dataservice/external/golib/io"
+	libnet "dataservice/external/golib/net"
 	pp "github.com/pires/go-proxyproto"
 	"golang.org/x/time/rate"
 

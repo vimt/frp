@@ -27,8 +27,8 @@ import (
 	"strings"
 	"time"
 
-	libio "github.com/fatedier/golib/io"
-	"github.com/fatedier/golib/pool"
+	libio "dataservice/external/golib/io"
+	"dataservice/external/golib/pool"
 
 	httppkg "dataservice/pkg/util/http"
 	"dataservice/pkg/util/log"

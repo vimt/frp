@@ -19,7 +19,7 @@ import (
 	"reflect"
 	"sync"
 
-	"github.com/fatedier/golib/errors"
+	"dataservice/external/golib/errors"
 
 	"dataservice/pkg/msg"
 )

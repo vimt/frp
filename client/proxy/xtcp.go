@@ -22,7 +22,7 @@ import (
 	"reflect"
 	"time"
 
-	fmux "github.com/hashicorp/yamux"
+	fmux "dataservice/external/yamux"
 	"github.com/quic-go/quic-go"
 
 	v1 "dataservice/pkg/config/v1"

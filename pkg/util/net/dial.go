@@ -5,7 +5,7 @@ import (
 	"net"
 	"net/url"
 
-	libnet "github.com/fatedier/golib/net"
+	libnet "dataservice/external/golib/net"
 	"golang.org/x/net/websocket"
 )
 

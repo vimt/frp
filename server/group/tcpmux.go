@@ -20,7 +20,7 @@ import (
 	"net"
 	"sync"
 
-	gerr "github.com/fatedier/golib/errors"
+	gerr "dataservice/external/golib/errors"
 
 	v1 "dataservice/pkg/config/v1"
 	"dataservice/pkg/util/tcpmux"

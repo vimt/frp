@@ -17,7 +17,7 @@ package msg
 import (
 	"io"
 
-	jsonMsg "github.com/fatedier/golib/msg/json"
+	jsonMsg "dataservice/external/golib/msg/json"
 )
 
 type Message = jsonMsg.Message

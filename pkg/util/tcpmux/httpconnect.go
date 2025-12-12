@@ -22,7 +22,7 @@ import (
 	"net/http"
 	"time"
 
-	libnet "github.com/fatedier/golib/net"
+	libnet "dataservice/external/golib/net"
 
 	httppkg "dataservice/pkg/util/http"
 	"dataservice/pkg/util/vhost"

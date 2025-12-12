@@ -24,8 +24,8 @@ import (
 	"sync"
 	"time"
 
-	libnet "github.com/fatedier/golib/net"
-	fmux "github.com/hashicorp/yamux"
+	libnet "dataservice/external/golib/net"
+	fmux "dataservice/external/yamux"
 	quic "github.com/quic-go/quic-go"
 	"github.com/samber/lo"
 

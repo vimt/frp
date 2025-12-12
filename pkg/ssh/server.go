@@ -25,7 +25,7 @@ import (
 	"sync"
 	"time"
 
-	libio "github.com/fatedier/golib/io"
+	libio "dataservice/external/golib/io"
 	"github.com/spf13/cobra"
 	flag "github.com/spf13/pflag"
 	"golang.org/x/crypto/ssh"

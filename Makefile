@@ -35,7 +35,7 @@ datac:
 	env CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -tags datac -o bin/datac ./cmd/datac
 
 dataservice:
-	env CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -tags datac -o bin/dataservice ./cmd/dataservice
+	env CGO_ENABLED=0 go build --trimpath -ldflags "$(LDFLAGS)" -tags datac -o bin/dataservice ./cmd/dataservice
 
 test: gotest
 

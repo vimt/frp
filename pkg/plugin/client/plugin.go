@@ -21,7 +21,7 @@ import (
 	"net"
 	"sync"
 
-	"github.com/fatedier/golib/errors"
+	"dataservice/external/golib/errors"
 	pp "github.com/pires/go-proxyproto"
 
 	v1 "dataservice/pkg/config/v1"

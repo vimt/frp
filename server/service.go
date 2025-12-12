@@ -26,9 +26,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/fatedier/golib/crypto"
-	"github.com/fatedier/golib/net/mux"
-	fmux "github.com/hashicorp/yamux"
+	"dataservice/external/golib/crypto"
+	"dataservice/external/golib/net/mux"
+	fmux "dataservice/external/yamux"
 	quic "github.com/quic-go/quic-go"
 	"github.com/samber/lo"
 

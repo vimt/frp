@@ -25,7 +25,7 @@ import (
 	"net/http"
 	"net/http/httputil"
 
-	"github.com/fatedier/golib/pool"
+	"dataservice/external/golib/pool"
 
 	v1 "dataservice/pkg/config/v1"
 	"dataservice/pkg/util/log"

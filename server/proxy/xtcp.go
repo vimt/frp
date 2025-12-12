@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/fatedier/golib/errors"
+	"dataservice/external/golib/errors"
 
 	v1 "dataservice/pkg/config/v1"
 	"dataservice/pkg/msg"

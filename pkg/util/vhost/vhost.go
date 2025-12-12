@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fatedier/golib/errors"
+	"dataservice/external/golib/errors"
 
 	"dataservice/pkg/util/log"
 	netpkg "dataservice/pkg/util/net"

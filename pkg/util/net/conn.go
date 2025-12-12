@@ -22,7 +22,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/fatedier/golib/crypto"
+	"dataservice/external/golib/crypto"
 	quic "github.com/quic-go/quic-go"
 
 	"dataservice/pkg/util/xlog"

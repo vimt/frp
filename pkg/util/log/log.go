@@ -18,7 +18,7 @@ import (
 	"bytes"
 	"os"
 
-	"github.com/fatedier/golib/log"
+	"dataservice/external/golib/log"
 )
 
 var (

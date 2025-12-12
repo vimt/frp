@@ -20,7 +20,7 @@ import (
 	"net"
 	"time"
 
-	libnet "github.com/fatedier/golib/net"
+	libnet "dataservice/external/golib/net"
 )
 
 var DATATLSHeadByte = 0x17

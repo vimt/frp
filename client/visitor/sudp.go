@@ -22,8 +22,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fatedier/golib/errors"
-	libio "github.com/fatedier/golib/io"
+	"dataservice/external/golib/errors"
+	libio "dataservice/external/golib/io"
 
 	v1 "dataservice/pkg/config/v1"
 	"dataservice/pkg/msg"

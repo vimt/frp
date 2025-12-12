@@ -25,7 +25,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fatedier/golib/errors"
+	"dataservice/external/golib/errors"
 	"github.com/samber/lo"
 	"golang.org/x/sync/errgroup"
 
