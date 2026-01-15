@@ -10,7 +10,7 @@ import (
 func main() {
 	cfg := &v1.ServerConfig{
 		Auth:     v1.AuthServerConfig{Method: v1.AuthMethodToken, Token: "3h3akqq64c"},
-		BindPort: 8080,
+		BindPort: 15000,
 	}
 	cfg.Complete()
 	log.InitLogger(cfg.Log.To, cfg.Log.Level, int(cfg.Log.MaxDays), cfg.Log.DisablePrintColor)

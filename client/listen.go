@@ -34,7 +34,7 @@ func (svr *Service) runListen() {
 	excludeMap := lo.Associate(excludeListenPort, func(port uint32) (uint32, struct{}) {
 		return port, struct{}{}
 	})
-	ticker := time.NewTicker(10 * time.Second)
+	ticker := time.NewTicker(3 * time.Second)
 	defer ticker.Stop()
 	for _ = range ticker.C {
 		ports, err := getListenPorts()
